@@ -60,6 +60,7 @@ import {
   Hash,
   Key,
   ListTodo,
+  MessageCircle,
   MessageSquare,
   Settings,
 } from "lucide-react";
@@ -78,6 +79,7 @@ import Sidebar from "./components/Sidebar";
 import ToolsTab from "./components/ToolsTab";
 import TasksTab from "./components/TasksTab";
 import AppsTab from "./components/AppsTab";
+import ChatTab from "./components/ChatTab";
 import { InspectorConfig } from "./lib/configurationTypes";
 import {
   getMCPProxyAddress,
@@ -1392,6 +1394,10 @@ const App = () => {
                   <AppWindow className="w-4 h-4 mr-2" />
                   Apps
                 </TabsTrigger>
+                <TabsTrigger value="chat">
+                  <MessageCircle className="w-4 h-4 mr-2" />
+                  Chat
+                </TabsTrigger>
                 <TabsTrigger value="ping">
                   <Bell className="w-4 h-4 mr-2" />
                   Ping
@@ -1628,6 +1634,21 @@ const App = () => {
                       onNotification={(notification) => {
                         setNotifications((prev) => [...prev, notification]);
                       }}
+                    />
+                    <ChatTab
+                      sandboxPath={`${getMCPProxyAddress(config)}/sandbox`}
+                      tools={tools}
+                      callTool={async (
+                        name: string,
+                        params: Record<string, unknown>,
+                        metadata?: Record<string, unknown>,
+                        runAsTask?: boolean,
+                      ) => {
+                        clearError("tools");
+                        setToolResult(null);
+                        return callTool(name, params, metadata, runAsTask);
+                      }}
+                      mcpClient={mcpClient}
                     />
                     <ConsoleTab />
                     <PingTab

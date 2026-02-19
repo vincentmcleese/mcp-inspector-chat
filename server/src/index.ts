@@ -28,6 +28,7 @@ import express from "express";
 import rateLimit from "express-rate-limit";
 import { findActualExecutable } from "spawn-rx";
 import mcpProxy from "./mcpProxy.js";
+import chatProxy from "./chatProxy.js";
 import { randomUUID, randomBytes, timingSafeEqual } from "node:crypto";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
@@ -774,6 +775,10 @@ app.post(
     }
   },
 );
+
+app.post("/chat", express.json(), async (req, res) => {
+  await chatProxy(req, res);
+});
 
 app.get("/health", (req, res) => {
   res.json({
